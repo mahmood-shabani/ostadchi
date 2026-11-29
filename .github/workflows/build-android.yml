@@ -2,10 +2,6 @@ name: Build Ostadchi Android APK
 
 on:
   workflow_dispatch:
-  push:
-    branches:
-      - rebuild/v0.5.0
-      - feature/profile-city-updates
 
 permissions:
   contents: write
