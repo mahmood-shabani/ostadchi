@@ -19,3 +19,4 @@ Never put the Supabase service-role/secret key in this frontend. A user must fir
 GitHub Actions builds this panel on pushes to `admin-panel/initial` and uploads `admin-panel/dist/` as the `ostadchi-admin-panel-dist` artifact. The build receives the project's public Supabase URL and publishable key from the workflow. These values are intended for browser use; never add a service-role or secret key.
 
 Current stage: authentication and access gate scaffold. Data-management screens and admin-only data policies are not yet enabled. The workflow builds a static artifact; it does not deploy a public website or configure the custom domain.
+The project includes Vite client type declarations for the browser environment variables.
