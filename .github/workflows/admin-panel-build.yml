@@ -1,0 +1,41 @@
+name: Ostadchi Admin Panel Build
+
+on:
+  push:
+    branches:
+      - admin-panel/initial
+    paths:
+      - 'admin-panel/**'
+      - '.github/workflows/admin-panel-build.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-admin-panel:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: admin-panel
+    env:
+      VITE_SUPABASE_URL: https://lvadrcplahdvfwrunkce.supabase.co
+      VITE_SUPABASE_PUBLISHABLE_KEY: sb_publishable_q14BdoqW6BBRrfGoGoyoUw_ig9AIHoc
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
+      - name: Type-check and build
+        run: npm run build
+      - name: Upload static site artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ostadchi-admin-panel-dist
+          path: admin-panel/dist/
+          if-no-files-found: error
+          retention-days: 14
