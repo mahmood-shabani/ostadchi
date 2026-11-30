@@ -15,4 +15,7 @@ Initial Persian RTL admin panel scaffold for Ostadchi.
 
 Never put the Supabase service-role/secret key in this frontend. A user must first exist in Supabase Auth and be explicitly added to `public.admin_members` by the owner/bootstrap process.
 
-Current stage: authentication and access gate scaffold. Data-management screens and admin-only data policies are not yet enabled.
+## Automated build
+GitHub Actions builds this panel on pushes to `admin-panel/initial` and uploads `admin-panel/dist/` as the `ostadchi-admin-panel-dist` artifact. The build receives the project's public Supabase URL and publishable key from the workflow. These values are intended for browser use; never add a service-role or secret key.
+
+Current stage: authentication and access gate scaffold. Data-management screens and admin-only data policies are not yet enabled. The workflow builds a static artifact; it does not deploy a public website or configure the custom domain.
