@@ -26,3 +26,4 @@ The project includes Vite client type declarations for the browser environment v
 - The authenticated execution warning for `public.admin_has_permission(text)` is expected: the signed-in panel uses this RPC to check permissions. Anonymous execution is revoked; keep the function's permission checks and restricted grants intact.
 - The public worker directory is backed by a separate public-profile projection. Do not grant anonymous access to the private `public.profiles` table or expose phone numbers.
 - The reconstructed admin RBAC migration documents the current schema state; it is not represented as the original historical SQL migration. Review migration order before any clean database bootstrap.
+- RLS performance warnings were cleared on 2026-12-01 by wrapping `auth.uid()` in statement-level scalar subqueries and splitting overlapping write/read policies without widening access. The live Security Advisor now reports no performance warnings.
