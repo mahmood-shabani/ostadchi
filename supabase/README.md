@@ -26,44 +26,33 @@ bootstrap yet.
 
 ## Executable migration directory
 
-The following files are currently kept in `supabase/migrations/`:
-
-- `202612010001_harden_worker_directory_public_profiles.sql`
-  - Records the public worker-directory security correction already applied to
-    production and verified there.
-  - Keeps `profiles` private, projects only public worker identity fields into
-    `worker_public_profiles`, uses a locked-down private trigger, and defines
-    `worker_directory` with `security_invoker = true`.
-  - Do not reapply it to the existing production database; the change is already live.
-
-- `202612010002_reconstructed_admin_rbac.sql`
-  - A reconstruction from the live PostgreSQL catalog inspected on 2026-12-01.
-  - Recreates the admin RBAC tables, policies, permission function, role/permission
-    seeds, and activity-log indexes.
-  - This is explicitly **not** the recovered original historical SQL.
-  - It is intended for a future clean environment after the core Ostadchi schema
-    and Supabase Auth are present.
-  - It does not create an owner membership. The owner membership must be added
-    using the actual Auth user UUID after the owner account exists.
-  - Do not apply it to production: these objects already exist there.
+Only migrations whose versions are already present in the live Supabase migration
+ledger are kept in `supabase/migrations/`:
 
 - `20261201091935_optimize_rls_policies.sql`
-  - Applied to the current production project as migration
-    `20261201091935_optimize_rls_policies`.
-  - Wraps `auth.uid()` in scalar subqueries to avoid per-row re-evaluation.
-  - Splits overlapping ALL/write policies from SELECT policies and removes
-    duplicate authenticated read policies without widening access.
-  - After application, Supabase reports no remaining performance warnings.
-
 - `20261201092459_restrict_api_role_table_grants.sql`
-  - Applied to production as migration `20261201092459_restrict_api_role_table_grants`.
-  - Removes broad default table grants from `anon` and `authenticated`.
-  - Re-grants ordinary CRUD to authenticated clients, still constrained by RLS;
-    explicitly removes TRUNCATE/REFERENCES/TRIGGER privileges.
-  - Grants anonymous clients read-only access to the public directory and only
-    the underlying columns required by the `security_invoker` directory view.
-  - Smoke tests confirmed anonymous access to `admin_members`, `projects`, and
-    `profiles` is denied while `worker_directory` remains readable.
+
+Both have been applied to production and verified. Do not edit their timestamps
+or reapply them to the existing project.
+
+## Catalog-derived recovery SQL (not executable migrations)
+
+The following SQL files are retained under `supabase/recovery/` and intentionally
+excluded from the migration runner:
+
+- `202612010001_harden_worker_directory_public_profiles.sql`
+  - Records a public worker-directory security correction that was applied
+    directly to production and verified, but is not in the migration ledger.
+- `202612010002_reconstructed_admin_rbac.sql`
+  - Reconstructs RBAC objects from the live catalog; it is not the recovered
+    original historical migration.
+  - Intended only as reference material for a future clean environment after
+    the core schema and Supabase Auth exist.
+  - Does not seed the owner membership.
+
+These files are excluded from `supabase/migrations/` because their versions are
+not in the live ledger. Keeping them out prevents accidental replay or migration
+ordering conflicts.
 
 ## Archived legacy SQL
 
