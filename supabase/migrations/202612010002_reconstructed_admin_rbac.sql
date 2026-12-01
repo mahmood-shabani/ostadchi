@@ -72,7 +72,8 @@ revoke all on table public.admin_roles, public.admin_permissions,
 grant select, insert, update, delete on table public.admin_roles,
   public.admin_permissions, public.admin_role_permissions, public.admin_members,
   public.admin_member_permissions, public.admin_activity_logs to authenticated;
-revoke all on sequence public.admin_activity_logs_id_seq from anon, authenticated;
+revoke all on sequence public.admin_activity_logs_id_seq from anon;
+grant usage on sequence public.admin_activity_logs_id_seq to authenticated;
 
 create or replace function public.admin_has_permission(p_permission text)
 returns boolean
