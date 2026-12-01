@@ -90,6 +90,10 @@ in `202612010001_harden_worker_directory_public_profiles.sql`.
   staying on the Supabase Free plan; this feature is not available on the current
   plan and will be reconsidered only if the project is upgraded.
 
+## Catalog-derived recovery inventory
+
+See [`recovery/20261201_live_schema_inventory.md`](recovery/20261201_live_schema_inventory.md) for the observed public table columns, key constraints, relationships, views, functions, triggers, RLS status, Storage bucket, and live API-grant posture. This inventory was captured from the live PostgreSQL catalogs; it is not original migration SQL and is not executable.
+
 ## Before a fresh production deployment
 
 1. Recover or reconstruct the seven core production migrations from a verified
