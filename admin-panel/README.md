@@ -20,3 +20,9 @@ GitHub Actions builds this panel on pushes to `admin-panel/initial` and uploads 
 
 Current stage: authentication and access gate scaffold. Data-management screens and admin-only data policies are not yet enabled. The workflow builds a static artifact; it does not deploy a public website or configure the custom domain.
 The project includes Vite client type declarations for the browser environment variables.
+
+## Current security notes
+- The Supabase project remains on the Free plan by decision; leaked-password protection is currently unavailable on this plan and remains a documented warning. Reassess if the project is upgraded.
+- The authenticated execution warning for `public.admin_has_permission(text)` is expected: the signed-in panel uses this RPC to check permissions. Anonymous execution is revoked; keep the function's permission checks and restricted grants intact.
+- The public worker directory is backed by a separate public-profile projection. Do not grant anonymous access to the private `public.profiles` table or expose phone numbers.
+- The reconstructed admin RBAC migration documents the current schema state; it is not represented as the original historical SQL migration. Review migration order before any clean database bootstrap.
