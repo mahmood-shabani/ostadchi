@@ -1,6 +1,6 @@
 # Supabase database migrations
 
-## Important: migration history reconciliation is incomplete
+## Current state: production history is only partially reconstructed
 
 The live Supabase project currently reports these migration versions:
 
@@ -17,34 +17,65 @@ The live Supabase project currently reports these migration versions:
 | 20261130070033 | restrict_admin_management_to_owner |
 | 20261130224321 | restrict_admin_permission_rpc_to_authenticated |
 
-The repository migration directory contains older/differently named files. In particular,
-`202611140001_initial_schema.sql` describes a legacy schema (`service_categories`,
-legacy `profiles` fields, and a legacy `worker_profiles` layout) that does not match
-the live database schema (`categories`, `display_name`, `is_worker`, etc.).
+The original SQL bodies for all ten production migration entries have not been
+recovered. Do not invent historical SQL, run `supabase db reset`, replay these
+files against production, or treat this repository as a verified fresh-install
+bootstrap yet.
 
-Do **not** run `supabase db reset`, replay the repository migration directory against
-the live project, or treat the current directory as a verified clean-install history.
-The historical SQL for all ten live migration entries has not yet been recovered, so
-those entries must not be recreated from guessed SQL.
+## Executable migration directory
 
-## Reconciled live security correction
+The following files are currently kept in `supabase/migrations/`:
 
-`202612010001_harden_worker_directory_public_profiles.sql` records the later live
-security correction for the public worker directory:
+- `202612010001_harden_worker_directory_public_profiles.sql`
+  - Records the public worker-directory security correction already applied to
+    production and verified there.
+  - Keeps `profiles` private, projects only public worker identity fields into
+    `worker_public_profiles`, uses a locked-down private trigger, and defines
+    `worker_directory` with `security_invoker = true`.
+  - Do not reapply it to the existing production database; the change is already live.
 
-- private `profiles` remains private to its owner;
-- public directory identity fields are projected into `worker_public_profiles`;
-- the projection is maintained by a private, locked-down trigger function;
-- `worker_directory` uses `security_invoker = true`;
-- anonymous clients can read the directory but not private profile fields such as phone.
+- `202612010002_reconstructed_admin_rbac.sql`
+  - A reconstruction from the live PostgreSQL catalog inspected on 2026-12-01.
+  - Recreates the admin RBAC tables, policies, permission function, role/permission
+    seeds, and activity-log indexes.
+  - This is explicitly **not** the recovered original historical SQL.
+  - It is intended for a future clean environment after the core Ostadchi schema
+    and Supabase Auth are present.
+  - It does not create an owner membership. The owner membership must be added
+    using the actual Auth user UUID after the owner account exists.
+  - Do not apply it to production: these objects already exist there.
 
-This migration is a repository record of changes already applied and verified on the
-live project. It has **not** been applied again to production from this repository commit.
+## Archived legacy SQL
 
-## Remaining reconciliation work
+The five former files were moved to `supabase/legacy_migrations/` so they cannot
+be accidentally replayed as current migrations. Their original contents are
+preserved, but their names and/or schemas do not match the live migration history.
+In particular, the former `202611140001_initial_schema.sql` describes an older
+schema (`service_categories` and legacy profile/worker columns), while the live
+database uses `categories`, `display_name`, `is_worker`, and newer structures.
+The former worker-directory migration also contained an unsafe
+`security_invoker = false` view definition; the later live correction is recorded
+in `202612010001_harden_worker_directory_public_profiles.sql`.
 
-Before this repository can be used to provision a fresh Supabase project, recover and
-review the exact SQL for the ten live migration entries, align their filenames/versions
-with Supabase migration history, and test a clean database bootstrap separately.
-The admin RBAC migrations also need their original SQL restored; current live state was
-inspected, but historical SQL should not be fabricated from catalog snapshots.
+## Security notes from the 2026-12-01 live review
+
+- `worker_directory` has no remaining Security Advisor ERROR finding.
+- Anonymous access to private profile rows and phone numbers is denied.
+- Anonymous and authenticated reads of the public worker directory were tested.
+- `public.admin_has_permission(text)` is executable by authenticated users only;
+  this is intentional for the signed-in admin panel and is guarded by
+  `auth.uid()`, active membership, and role/override permissions.
+- The Security Advisor still reports leaked-password protection as disabled.
+  Enable it in Supabase Auth settings (Authentication > Settings > Password
+  Security > Leaked Password Protection).
+
+## Before a fresh production deployment
+
+1. Recover or reconstruct the seven core production migrations from a verified
+   schema snapshot, including Storage policies and triggers.
+2. Review every reconstructed migration against a disposable database.
+3. Run a clean bootstrap and application integration tests.
+4. Only then consider using this repository to provision a new Supabase project.
+
+Never run a reset or replay against the existing production project as part of
+this reconciliation work.
