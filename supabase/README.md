@@ -46,7 +46,7 @@ The following files are currently kept in `supabase/migrations/`:
     using the actual Auth user UUID after the owner account exists.
   - Do not apply it to production: these objects already exist there.
 
-- `202612010003_optimize_rls_policies.sql`
+- `20261201091935_optimize_rls_policies.sql`
   - Applied to the current production project as migration
     `20261201091935_optimize_rls_policies`.
   - Wraps `auth.uid()` in scalar subqueries to avoid per-row re-evaluation.
