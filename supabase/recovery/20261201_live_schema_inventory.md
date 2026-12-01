@@ -94,8 +94,8 @@ The first ten bodies therefore cannot be claimed as recovered originals.
 
 ## Reconstructed SQL versus original history
 
-- `supabase/migrations/202612010002_reconstructed_admin_rbac.sql` is a catalog-derived reconstruction, not original historical SQL.
-- `supabase/migrations/202612010001_harden_worker_directory_public_profiles.sql`,
+- `supabase/recovery/202612010002_reconstructed_admin_rbac.sql` is a catalog-derived reconstruction, not original historical SQL.
+- `supabase/recovery/202612010001_harden_worker_directory_public_profiles.sql`,
   `20261201091935_optimize_rls_policies.sql`, and
   `20261201092459_restrict_api_role_table_grants.sql` record live corrections already applied.
 - The archived legacy migrations are preserved under `supabase/legacy_migrations/`.
