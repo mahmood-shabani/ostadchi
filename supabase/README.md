@@ -16,8 +16,9 @@ The live Supabase project currently reports these migration versions:
 | 20261130065830 | create_admin_access_control |
 | 20261130070033 | restrict_admin_management_to_owner |
 | 20261130224321 | restrict_admin_permission_rpc_to_authenticated |
+| 20261201091935 | optimize_rls_policies |
 
-The original SQL bodies for all ten production migration entries have not been
+The original SQL bodies for all ten historical production migration entries have not been
 recovered. Do not invent historical SQL, run `supabase db reset`, replay these
 files against production, or treat this repository as a verified fresh-install
 bootstrap yet.
@@ -45,6 +46,14 @@ The following files are currently kept in `supabase/migrations/`:
     using the actual Auth user UUID after the owner account exists.
   - Do not apply it to production: these objects already exist there.
 
+- `202612010003_optimize_rls_policies.sql`
+  - Applied to the current production project as migration
+    `20261201091935_optimize_rls_policies`.
+  - Wraps `auth.uid()` in scalar subqueries to avoid per-row re-evaluation.
+  - Splits overlapping ALL/write policies from SELECT policies and removes
+    duplicate authenticated read policies without widening access.
+  - After application, Supabase reports no remaining performance warnings.
+
 ## Archived legacy SQL
 
 The five former files were moved to `supabase/legacy_migrations/` so they cannot
@@ -65,9 +74,9 @@ in `202612010001_harden_worker_directory_public_profiles.sql`.
 - `public.admin_has_permission(text)` is executable by authenticated users only;
   this is intentional for the signed-in admin panel and is guarded by
   `auth.uid()`, active membership, and role/override permissions.
-- The Security Advisor still reports leaked-password protection as disabled.
-  Enable it in Supabase Auth settings (Authentication > Settings > Password
-  Security > Leaked Password Protection).
+- Leaked-password protection remains disabled. The project is intentionally
+  staying on the Supabase Free plan; this feature is not available on the current
+  plan and will be reconsidered only if the project is upgraded.
 
 ## Before a fresh production deployment
 
