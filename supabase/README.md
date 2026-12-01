@@ -63,8 +63,8 @@ In particular, the former `202611140001_initial_schema.sql` describes an older
 schema (`service_categories` and legacy profile/worker columns), while the live
 database uses `categories`, `display_name`, `is_worker`, and newer structures.
 The former worker-directory migration also contained an unsafe
-`security_invoker = false` view definition; the later live correction is recorded
-in `202612010001_harden_worker_directory_public_profiles.sql`.
+`security_invoker = false` view definition; the live correction is documented in
+`recovery/202612010001_harden_worker_directory_public_profiles.sql`.
 
 ## Security notes from the 2026-12-01 live review
 
