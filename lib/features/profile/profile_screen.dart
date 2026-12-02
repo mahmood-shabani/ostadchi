@@ -331,6 +331,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
       _hasProfile = false;
       _hasWorkerProfile = false;
       _avatarUrl = null;
+      _portfolioImages = [];
       _nameController.clear();
       _selectedCityId = null;
     });
