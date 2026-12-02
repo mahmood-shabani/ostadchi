@@ -27,10 +27,15 @@ jobs:
       - name: Generate Android platform files
         run: flutter create --platforms=android .
       - name: Fix Android Gradle configuration
+        shell: bash
         run: |
           rm -f android/settings.gradle android/build.gradle android/app/build.gradle
-          sed -i 's/gradle-8\.4-all\.zip/gradle-9.5.0-bin.zip/' android/gradle/wrapper/gradle-wrapper.properties
-          grep distributionUrl android/gradle/wrapper/gradle-wrapper.properties
+          wrapper="android/gradle/wrapper/gradle-wrapper.properties"
+          test -f "$wrapper"
+          sed -i -E 's#gradle-[0-9]+\.[0-9]+(\.[0-9]+)?-(all|bin)\.zip#gradle-9.5.0-bin.zip#' "$wrapper"
+          echo "Effective Gradle wrapper:"
+          grep '^distributionUrl=' "$wrapper"
+          grep -q 'gradle-9\.5\.0-bin\.zip' "$wrapper"
       - name: Get dependencies
         run: flutter pub get
       - name: Analyze
