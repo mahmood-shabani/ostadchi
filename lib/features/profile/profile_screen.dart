@@ -135,8 +135,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
       final images = <Map<String, String>>[];
       for (final file in files) {
         final path = '$userId/${file.name}';
-        final signed = await _client.storage.from('worker-portfolio').createSignedUrl(path, 600);
-        images.add({'path': path, 'url': signed.signedUrl});
+        final signedUrl = await _client.storage.from('worker-portfolio').createSignedUrl(path, 600);
+        images.add({'path': path, 'url': signedUrl});
       }
       if (mounted) setState(() => _portfolioImages = images);
     } catch (_) {
