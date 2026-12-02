@@ -24,6 +24,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
   bool _hasProfile = false;
   bool _hasWorkerProfile = false;
   String? _avatarUrl;
+  List<Map<String, String>> _portfolioImages = [];
   final ImagePicker _imagePicker = ImagePicker();
   String? _categoryId;
   String? _selectedCityId;
@@ -102,6 +103,9 @@ class _ProfileScreenState extends State<ProfileScreen> {
         _workerHeadlineController.text = (worker['profession'] ?? '').toString();
         _workerBioController.text = (worker['bio'] ?? '').toString();
         _yearsController.text = (worker['experience_years'] ?? 0).toString();
+        await _loadPortfolioImages(userId);
+      } else {
+        _portfolioImages = [];
       }
     } catch (error) {
       _showMessage('دریافت اطلاعات حساب انجام نشد: $error');
@@ -119,6 +123,85 @@ class _ProfileScreenState extends State<ProfileScreen> {
       await _loadProfile();
     } else {
       setState(() {});
+    }
+  }
+
+  Future<void> _loadPortfolioImages(String userId) async {
+    try {
+      final files = await _client.storage.from('worker-portfolio').list(
+        path: userId,
+        searchOptions: const SearchOptions(limit: 100),
+      );
+      final images = <Map<String, String>>[];
+      for (final file in files) {
+        final path = '$userId/${file.name}';
+        final signed = await _client.storage.from('worker-portfolio').createSignedUrl(path, 600);
+        images.add({'path': path, 'url': signed.signedUrl});
+      }
+      if (mounted) setState(() => _portfolioImages = images);
+    } catch (_) {
+      if (mounted) setState(() => _portfolioImages = []);
+    }
+  }
+
+  Future<void> _addPortfolioImages() async {
+    final user = _client.auth.currentUser;
+    if (user == null || !_hasWorkerProfile) return;
+    if (_portfolioImages.length >= 12) {
+      _showMessage('حداکثر ۱۲ تصویر نمونه‌کار قابل ثبت است.');
+      return;
+    }
+    try {
+      final picked = await _imagePicker.pickMultiImage(
+        imageQuality: 82,
+        maxWidth: 1600,
+      );
+      if (picked.isEmpty || !mounted) return;
+      final selected = picked.take(12 - _portfolioImages.length).toList();
+      setState(() => _saving = true);
+      for (var index = 0; index < selected.length; index++) {
+        final image = selected[index];
+        final mimeType = image.mimeType ?? 'image/jpeg';
+        if (!['image/jpeg', 'image/png', 'image/webp'].contains(mimeType)) {
+          continue;
+        }
+        final extension = mimeType == 'image/png' ? 'png' : mimeType == 'image/webp' ? 'webp' : 'jpg';
+        final path = '${user.id}/portfolio_${DateTime.now().microsecondsSinceEpoch}_$index.$extension';
+        await _client.storage.from('worker-portfolio').uploadBinary(
+          path,
+          await image.readAsBytes(),
+          fileOptions: FileOptions(contentType: mimeType, upsert: false),
+        );
+      }
+      await _loadPortfolioImages(user.id);
+      _showMessage('تصاویر نمونه‌کار بارگذاری شدند.');
+    } catch (error) {
+      _showMessage('بارگذاری نمونه‌کار انجام نشد: $error');
+    } finally {
+      if (mounted) setState(() => _saving = false);
+    }
+  }
+
+  Future<void> _removePortfolioImage(String path) async {
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: const Text('حذف تصویر نمونه‌کار'),
+        content: const Text('این تصویر از نمونه‌کارهای شما حذف شود؟'),
+        actions: [
+          TextButton(onPressed: () => Navigator.pop(context, false), child: const Text('انصراف')),
+          FilledButton(onPressed: () => Navigator.pop(context, true), child: const Text('حذف')),
+        ],
+      ),
+    );
+    if (confirmed != true) return;
+    try {
+      await _client.storage.from('worker-portfolio').remove([path]);
+      final userId = _client.auth.currentUser?.id;
+      if (userId != null) await _loadPortfolioImages(userId);
+      _showMessage('تصویر حذف شد.');
+    } catch (error) {
+      _showMessage('حذف تصویر انجام نشد: $error');
     }
   }
 
@@ -446,6 +529,61 @@ class _ProfileScreenState extends State<ProfileScreen> {
                     ),
                   ),
                 ),
+                if (_hasWorkerProfile) ...[
+                  const SizedBox(height: 12),
+                  Card(
+                    child: Padding(
+                      padding: const EdgeInsets.all(16),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: [
+                          const ListTile(
+                            contentPadding: EdgeInsets.zero,
+                            leading: CircleAvatar(child: Icon(Icons.photo_library_outlined)),
+                            title: Text('نمونه‌کارهای من', style: TextStyle(fontWeight: FontWeight.bold)),
+                            subtitle: Text('تصاویر کارهای انجام‌شده را برای نمایش در پروفایل استادکاری اضافه کنید.'),
+                          ),
+                          OutlinedButton.icon(
+                            onPressed: _saving ? null : _addPortfolioImages,
+                            icon: const Icon(Icons.add_photo_alternate_outlined),
+                            label: Text(_portfolioImages.isEmpty ? 'افزودن تصاویر نمونه‌کار' : 'افزودن تصویر جدید (${_portfolioImages.length}/۱۲)'),
+                          ),
+                          if (_portfolioImages.isNotEmpty) ...[
+                            const SizedBox(height: 12),
+                            Wrap(
+                              spacing: 10,
+                              runSpacing: 10,
+                              children: _portfolioImages.map((image) => SizedBox(
+                                width: 104,
+                                height: 104,
+                                child: Stack(
+                                  children: [
+                                    Positioned.fill(
+                                      child: ClipRRect(
+                                        borderRadius: BorderRadius.circular(10),
+                                        child: Image.network(image['url']!, fit: BoxFit.cover),
+                                      ),
+                                    ),
+                                    Positioned(
+                                      top: 3,
+                                      right: 3,
+                                      child: IconButton(
+                                        visualDensity: VisualDensity.compact,
+                                        style: IconButton.styleFrom(backgroundColor: Colors.white.withValues(alpha: 0.9)),
+                                        onPressed: _saving ? null : () => _removePortfolioImage(image['path']!),
+                                        icon: const Icon(Icons.delete_outline, size: 18, color: Colors.red),
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              )).toList(),
+                            ),
+                          ],
+                        ],
+                      ),
+                    ),
+                  ),
+                ],
                 const SizedBox(height: 12),
                 OutlinedButton.icon(
                   onPressed: _signOut,
