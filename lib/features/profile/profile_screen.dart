@@ -569,7 +569,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                                       right: 3,
                                       child: IconButton(
                                         visualDensity: VisualDensity.compact,
-                                        style: IconButton.styleFrom(backgroundColor: Colors.white.withValues(alpha: 0.9)),
+                                        style: IconButton.styleFrom(backgroundColor: Colors.white.withOpacity(0.9)),
                                         onPressed: _saving ? null : () => _removePortfolioImage(image['path']!),
                                         icon: const Icon(Icons.delete_outline, size: 18, color: Colors.red),
                                       ),
