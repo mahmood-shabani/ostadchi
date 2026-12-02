@@ -18,8 +18,8 @@ jobs:
 
       - name: Enforce canonical source branch
         run: |
-          test "$GITHUB_REF" = "refs/heads/stable/ostadchi-v0.5.4" || {
-            echo "::error::Builds are allowed only from stable/ostadchi-v0.5.4."
+          test "$GITHUB_REF" = "refs/heads/main" || {
+            echo "::error::Builds are allowed only from main."
             exit 1
           }
 
