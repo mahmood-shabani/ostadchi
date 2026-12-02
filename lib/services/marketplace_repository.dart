@@ -1,4 +1,5 @@
 import 'package:supabase_flutter/supabase_flutter.dart';
+import 'package:image_picker/image_picker.dart';
 
 import '../core/app_config.dart';
 import '../data/demo_workers.dart';
@@ -136,7 +137,7 @@ class MarketplaceRepository {
     }).toList();
   }
 
-  Future<void> createWorkRequest({
+  Future<String> createWorkRequest({
     required String title,
     required String description,
     required String cityId,
@@ -150,7 +151,7 @@ class MarketplaceRepository {
     if (resolvedCategoryId == null) {
       throw StateError('برای این دسته‌بندی هنوز شناسه‌ای در پایگاه داده تعریف نشده است.');
     }
-    await _client.from('projects').insert({
+    final row = await _client.from('projects').insert({
       'customer_id': user.id,
       'city_id': cityId,
       'title': title,
@@ -158,7 +159,27 @@ class MarketplaceRepository {
       'category_id': resolvedCategoryId,
       'target_worker_id': workerId,
       'status': 'open',
-    });
+    }).select('id').single();
+    return row['id'].toString();
+  }
+
+  Future<void> uploadProjectImages(String projectId, List<XFile> images) async {
+    if (!isOnline) throw StateError('اتصال پایگاه داده برقرار نیست.');
+    final user = _client.auth.currentUser;
+    if (user == null) throw StateError('برای بارگذاری تصویر وارد حساب شوید.');
+    for (var index = 0; index < images.length; index++) {
+      final image = images[index];
+      final mimeType = image.mimeType ?? 'image/jpeg';
+      if (!['image/jpeg', 'image/png', 'image/webp'].contains(mimeType)) {
+        throw StateError('فقط تصاویر JPG، PNG و WEBP مجاز هستند.');
+      }
+      final extension = mimeType == 'image/png' ? 'png' : mimeType == 'image/webp' ? 'webp' : 'jpg';
+      final path = '$projectId/${user.id}/project_${DateTime.now().microsecondsSinceEpoch}_$index.$extension';
+      await _client.storage.from('project-images').uploadBinary(
+        path, await image.readAsBytes(),
+        fileOptions: FileOptions(contentType: mimeType, upsert: false),
+      );
+    }
   }
 
   Future<List<Map<String, dynamic>>> getMyRequests() async {
