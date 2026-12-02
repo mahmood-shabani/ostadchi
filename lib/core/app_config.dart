@@ -7,5 +7,5 @@ class AppConfig {
       supabaseUrl.startsWith('https://') &&
       supabasePublishableKey.startsWith('sb_publishable_');
 
-  static const appVersion = '0.5.0';
+  static const appVersion = '0.5.4';
 }
