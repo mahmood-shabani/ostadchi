@@ -1,7 +1,6 @@
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../core/app_config.dart';
-import '../data/demo_workers.dart';
 import '../models/worker.dart';
 
 class MarketplaceRepository {
@@ -79,14 +78,13 @@ class MarketplaceRepository {
   }
 
   Future<List<String>> getCityNames() async {
-    if (!isOnline) return ['آبادان', 'خرمشهر', 'اهواز', 'ماهشهر', 'تهران', 'اصفهان'];
-    try {
-      final rows = await _client.from('cities').select('name').eq('is_active', true).order('name');
-      final names = (rows as List).map((row) => row['name']?.toString() ?? '').where((name) => name.isNotEmpty).toList();
-      return names.isEmpty ? ['آبادان', 'خرمشهر', 'اهواز', 'ماهشهر', 'تهران', 'اصفهان'] : names;
-    } catch (_) {
-      return ['آبادان', 'خرمشهر', 'اهواز', 'ماهشهر', 'تهران', 'اصفهان'];
-    }
+    if (!isOnline) return [];
+    final rows = await _client.from('cities').select('name')
+        .eq('is_active', true).order('name');
+    return (rows as List)
+        .map((row) => row['name']?.toString() ?? '')
+        .where((name) => name.isNotEmpty)
+        .toList();
   }
 
   Future<List<Worker>> getWorkers({
@@ -94,9 +92,7 @@ class MarketplaceRepository {
     String? categoryId,
     String search = '',
   }) async {
-    if (!isOnline) {
-      return _filterDemoWorkers(city: city, categoryId: categoryId, search: search);
-    }
+    if (!isOnline) return [];
 
     final resolvedCategoryIds = await _resolveCategoryUuids(categoryId);
     var query = _client
@@ -119,21 +115,6 @@ class MarketplaceRepository {
     return (rows as List)
         .map((row) => Worker.fromMap(row as Map<String, dynamic>))
         .toList();
-  }
-
-  List<Worker> _filterDemoWorkers({
-    String? city,
-    String? categoryId,
-    required String search,
-  }) {
-    return demoWorkers.where((worker) {
-      final cityMatches = city == null || city.isEmpty || worker.city == city;
-      final categoryMatches = categoryId == null || categoryId.isEmpty ||
-          worker.categoryId == categoryId;
-      final searchMatches = search.isEmpty || worker.name.contains(search) ||
-          worker.headline.contains(search) || worker.bio.contains(search);
-      return cityMatches && categoryMatches && searchMatches;
-    }).toList();
   }
 
   Future<void> createWorkRequest({
