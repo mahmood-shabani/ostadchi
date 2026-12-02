@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:image_picker/image_picker.dart';
 
 import '../../models/worker.dart';
 import '../../services/marketplace_repository.dart';
@@ -18,6 +19,8 @@ class _CreateRequestScreenState extends State<CreateRequestScreen> {
   final _title = TextEditingController();
   final _description = TextEditingController();
   final _repository = MarketplaceRepository();
+  final _imagePicker = ImagePicker();
+  List<XFile> _projectImages = [];
 
   List<Map<String, dynamic>> _categories = [];
   String? _categoryId;
@@ -81,6 +84,31 @@ class _CreateRequestScreenState extends State<CreateRequestScreen> {
     });
   }
 
+  Future<void> _pickProjectImages() async {
+    try {
+      final picked = await _imagePicker.pickMultiImage(
+        imageQuality: 82,
+        maxWidth: 1600,
+      );
+      if (picked.isEmpty || !mounted) return;
+      final allowed = picked.where((image) {
+        final type = image.mimeType ?? 'image/jpeg';
+        return ['image/jpeg', 'image/png', 'image/webp'].contains(type);
+      }).toList();
+      final currentCount = _projectImages.length;
+      setState(() {
+        _projectImages = [..._projectImages, ...allowed].take(5).toList();
+      });
+      if (allowed.length != picked.length) {
+        _show('فقط تصاویر JPG، PNG و WEBP پذیرفته می‌شوند.');
+      } else if (currentCount + allowed.length > 5) {
+        _show('حداکثر ۵ تصویر برای هر پروژه قابل انتخاب است.');
+      }
+    } catch (error) {
+      _show('انتخاب تصاویر انجام نشد: $error');
+    }
+  }
+
   Future<void> _submit() async {
     if (!_formKey.currentState!.validate()) return;
     if (_cityId == null || _categoryId == null) {
@@ -93,13 +121,23 @@ class _CreateRequestScreenState extends State<CreateRequestScreen> {
     }
     setState(() => _busy = true);
     try {
-      await _repository.createWorkRequest(
+      final projectId = await _repository.createWorkRequest(
         title: _title.text.trim(),
         description: _description.text.trim(),
         cityId: _cityId!,
         categoryId: _categoryId!,
         workerId: widget.worker?.userId,
       );
+      if (_projectImages.isNotEmpty) {
+        try {
+          await _repository.uploadProjectImages(projectId, _projectImages);
+        } catch (uploadError) {
+          if (!mounted) return;
+          _show('درخواست ثبت شد، اما بارگذاری بعضی تصاویر انجام نشد: $uploadError');
+          Navigator.of(context).pop();
+          return;
+        }
+      }
       if (!mounted) return;
       _show('درخواست با موفقیت ثبت شد.');
       Navigator.of(context).pop();
@@ -166,6 +204,26 @@ class _CreateRequestScreenState extends State<CreateRequestScreen> {
                     validator: (value) => value == null || value.trim().length < 10
                         ? 'شرح کار باید حداقل ۱۰ حرف باشد.' : null,
                   ),
+                  const SizedBox(height: 14),
+                  OutlinedButton.icon(
+                    onPressed: _busy ? null : _pickProjectImages,
+                    icon: const Icon(Icons.add_photo_alternate_outlined),
+                    label: Text(_projectImages.isEmpty
+                        ? 'افزودن تصاویر پروژه (اختیاری)'
+                        : 'افزودن تصویر (${_projectImages.length}/۵)'),
+                  ),
+                  if (_projectImages.isNotEmpty) ...[
+                    const SizedBox(height: 8),
+                    Wrap(
+                      spacing: 8,
+                      runSpacing: 8,
+                      children: _projectImages.asMap().entries.map((entry) => InputChip(
+                        avatar: const Icon(Icons.image_outlined, size: 17),
+                        label: Text(entry.value.name, overflow: TextOverflow.ellipsis),
+                        onDeleted: _busy ? null : () => setState(() => _projectImages.removeAt(entry.key)),
+                      )).toList(),
+                    ),
+                  ],
                   const SizedBox(height: 20),
                   FilledButton(
                     onPressed: _busy ? null : _submit,
