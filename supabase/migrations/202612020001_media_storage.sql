@@ -1,3 +1,13 @@
+-- Grant media visibility to the owner role; the frontend never receives a service-role key.
+insert into public.admin_permissions(permission_key,name,description)
+values ('media.view','مشاهده رسانه‌ها','مشاهده تصاویر پروفایل، نمونه‌کارها و پروژه‌ها')
+on conflict (permission_key) do update
+set name=excluded.name, description=excluded.description;
+
+insert into public.admin_role_permissions(role_id,permission_key)
+select id,'media.view' from public.admin_roles where role_key='owner'
+on conflict do nothing;
+
 -- Ostadchi media storage: worker portfolios and project images.
 -- Private buckets; each user can manage only their own files.
 insert into storage.buckets (id,name,public,file_size_limit,allowed_mime_types)
