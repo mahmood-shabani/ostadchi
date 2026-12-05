@@ -170,7 +170,7 @@ class _HomeScreenState extends State<HomeScreen> {
                       );
                     }
                     if (snapshot.hasError) {
-                      return Text('دریافت استادکاران ناموفق بود: ${snapshot.error}');
+                      return Text(_repository.workersLoadErrorMessage(snapshot.error!));
                     }
                     final workers = snapshot.data ?? [];
                     if (workers.isEmpty) {
@@ -218,7 +218,7 @@ class _HomeScreenState extends State<HomeScreen> {
                 ),
                 const SizedBox(height: 16),
                 const Text(
-                  'نسخه توسعه‌ای استادچی — اطلاعات نمونه تا زمان اتصال پایگاه داده',
+                  'استادچی | انتخاب آگاهانه استادکار',
                   textAlign: TextAlign.center,
                   style: TextStyle(fontSize: 11, color: Colors.black54),
                 ),
