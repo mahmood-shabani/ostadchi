@@ -108,7 +108,7 @@ class _SearchScreenState extends State<SearchScreen> {
                   return const Center(child: CircularProgressIndicator());
                 }
                 if (snapshot.hasError) {
-                  return Center(child: Text('دریافت اطلاعات ناموفق بود: ${snapshot.error}'));
+                  return Center(child: Text(_repository.workersLoadErrorMessage(snapshot.error!)));
                 }
                 final workers = snapshot.data ?? [];
                 if (workers.isEmpty) {
