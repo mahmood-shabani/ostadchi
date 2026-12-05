@@ -185,6 +185,14 @@ class MarketplaceRepository {
         .select('id, title, description, status, created_at, cities(name, province)')
         .eq('customer_id', _client.auth.currentUser!.id)
         .order('created_at', ascending: false);
-    return List<Map<String, dynamic>>.from(rows);
+    final requests = List<Map<String, dynamic>>.from(rows);
+    await Future.wait(requests.map((request) async {
+      try {
+        request['images'] = await getProjectImages(request['id'].toString());
+      } catch (_) {
+        request['images'] = <Map<String, String>>[];
+      }
+    }));
+    return requests;
   }
 }
