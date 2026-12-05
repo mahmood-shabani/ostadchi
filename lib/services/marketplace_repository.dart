@@ -5,6 +5,30 @@ import '../models/worker.dart';
 
 class MarketplaceRepository {
   bool get isOnline => AppConfig.isSupabaseConfigured;
+
+  /// Converts technical backend/network exceptions into user-facing Persian text.
+  String workersLoadErrorMessage(Object error) {
+    final details = error.toString().toLowerCase();
+    const networkIndicators = [
+      'socketexception',
+      'failed host lookup',
+      'network is unreachable',
+      'connection refused',
+      'connection reset',
+      'connection timed out',
+      'timed out',
+      'handshakeexception',
+      'clientexception',
+      'no address associated',
+      'software caused connection abort',
+      'connection aborted',
+    ];
+
+    if (networkIndicators.any(details.contains)) {
+      return 'اتصال اینترنت برقرار نیست. لطفاً اتصال خود را بررسی کنید.';
+    }
+    return 'دریافت اطلاعات استادکاران با مشکل روبه‌رو شد. لطفاً دوباره تلاش کنید.';
+  }
   SupabaseClient get _client => Supabase.instance.client;
 
   static const Map<String, String> _categoryNames = {
