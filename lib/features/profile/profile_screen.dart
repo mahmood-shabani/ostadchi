@@ -163,7 +163,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
       }
     } catch (error) {
       _showMessage(error is StateError
-          ? error.message
+          ? error.message.toString()
           : 'بارگذاری تصاویر نمونه‌کار انجام نشد.');
     } finally {
       if (mounted) setState(() => _saving = false);
