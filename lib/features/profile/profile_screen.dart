@@ -5,6 +5,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 import '../../core/app_config.dart';
 import '../auth/phone_auth_screen.dart';
 import '../../widgets/iran_location_picker.dart';
+import '../../services/media_storage_service.dart';
 
 class ProfileScreen extends StatefulWidget {
   const ProfileScreen({super.key});
@@ -24,7 +25,9 @@ class _ProfileScreenState extends State<ProfileScreen> {
   bool _hasProfile = false;
   bool _hasWorkerProfile = false;
   String? _avatarUrl;
+  List<Map<String, String>> _portfolioImages = [];
   final ImagePicker _imagePicker = ImagePicker();
+  final MediaStorageService _mediaStorage = MediaStorageService();
   String? _categoryId;
   String? _selectedCityId;
   List<Map<String, dynamic>> _categories = [];
@@ -102,6 +105,9 @@ class _ProfileScreenState extends State<ProfileScreen> {
         _workerHeadlineController.text = (worker['profession'] ?? '').toString();
         _workerBioController.text = (worker['bio'] ?? '').toString();
         _yearsController.text = (worker['experience_years'] ?? 0).toString();
+        await _loadPortfolioImages(userId);
+      } else {
+        _portfolioImages = [];
       }
     } catch (error) {
       _showMessage('دریافت اطلاعات حساب انجام نشد: $error');
@@ -119,6 +125,77 @@ class _ProfileScreenState extends State<ProfileScreen> {
       await _loadProfile();
     } else {
       setState(() {});
+    }
+  }
+
+  Future<void> _loadPortfolioImages(String userId) async {
+    try {
+      final images = await _mediaStorage.getWorkerPortfolioImages(userId);
+      if (mounted) setState(() => _portfolioImages = images);
+    } catch (_) {
+      if (mounted) setState(() => _portfolioImages = []);
+    }
+  }
+
+  Future<void> _addPortfolioImages() async {
+    final user = _client.auth.currentUser;
+    if (user == null || !_hasWorkerProfile) return;
+    if (_portfolioImages.length >= MediaStorageService.maxWorkerPortfolioImages) {
+      _showMessage('حداکثر ۱۲ تصویر نمونه‌کار قابل ثبت است.');
+      return;
+    }
+
+    try {
+      final picked = await _imagePicker.pickMultiImage(
+        imageQuality: 70,
+        maxWidth: 1280,
+      );
+      if (picked.isEmpty || !mounted) return;
+      final remaining = MediaStorageService.maxWorkerPortfolioImages - _portfolioImages.length;
+      final selected = picked.take(remaining).toList();
+      setState(() => _saving = true);
+      await _mediaStorage.addWorkerPortfolioImages(selected);
+      await _loadPortfolioImages(user.id);
+      if (picked.length > selected.length) {
+        _showMessage('فقط $remaining تصویر دیگر قابل ثبت بود؛ تصاویر اضافی انتخاب نشدند.');
+      } else {
+        _showMessage('تصاویر نمونه‌کار بارگذاری شدند.');
+      }
+    } catch (error) {
+      _showMessage(error is StateError
+          ? error.message
+          : 'بارگذاری تصاویر نمونه‌کار انجام نشد.');
+    } finally {
+      if (mounted) setState(() => _saving = false);
+    }
+  }
+
+  Future<void> _removePortfolioImage(String path) async {
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: const Text('حذف تصویر نمونه‌کار'),
+        content: const Text('این تصویر از نمونه‌کارهای شما حذف شود؟'),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context, false),
+            child: const Text('انصراف'),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.pop(context, true),
+            child: const Text('حذف'),
+          ),
+        ],
+      ),
+    );
+    if (confirmed != true) return;
+    try {
+      await _mediaStorage.removeWorkerPortfolioImage(path);
+      final userId = _client.auth.currentUser?.id;
+      if (userId != null) await _loadPortfolioImages(userId);
+      _showMessage('تصویر حذف شد.');
+    } catch (_) {
+      _showMessage('حذف تصویر انجام نشد. دوباره تلاش کنید.');
     }
   }
 
@@ -248,6 +325,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
       _hasProfile = false;
       _hasWorkerProfile = false;
       _avatarUrl = null;
+      _portfolioImages = [];
       _nameController.clear();
       _selectedCityId = null;
     });
@@ -442,6 +520,72 @@ class _ProfileScreenState extends State<ProfileScreen> {
                           onPressed: _saving || !_hasProfile ? null : _saveWorkerProfile,
                           child: Text(_saving ? 'در حال ذخیره...' : 'ذخیره پروفایل استادکاری'),
                         ),
+                        if (_hasWorkerProfile) ...[
+                          const SizedBox(height: 18),
+                          Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            children: [
+                              const Text(
+                                'نمونه‌کارهای شما',
+                                style: TextStyle(fontWeight: FontWeight.bold),
+                              ),
+                              Text('${_portfolioImages.length}/۱۲'),
+                            ],
+                          ),
+                          const SizedBox(height: 8),
+                          OutlinedButton.icon(
+                            onPressed: _saving || _portfolioImages.length >= 12
+                                ? null
+                                : _addPortfolioImages,
+                            icon: const Icon(Icons.add_photo_alternate_outlined),
+                            label: const Text('افزودن تصاویر نمونه‌کار'),
+                          ),
+                          if (_portfolioImages.isNotEmpty)
+                            GridView.builder(
+                              shrinkWrap: true,
+                              physics: const NeverScrollableScrollPhysics(),
+                              itemCount: _portfolioImages.length,
+                              gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                                crossAxisCount: 3,
+                                crossAxisSpacing: 8,
+                                mainAxisSpacing: 8,
+                              ),
+                              itemBuilder: (context, index) {
+                                final image = _portfolioImages[index];
+                                return Stack(
+                                  fit: StackFit.expand,
+                                  children: [
+                                    ClipRRect(
+                                      borderRadius: BorderRadius.circular(10),
+                                      child: Image.network(
+                                        image['url']!,
+                                        fit: BoxFit.cover,
+                                        errorBuilder: (_, __, ___) => const ColoredBox(
+                                          color: Color(0xFFECEFF1),
+                                          child: Icon(Icons.broken_image_outlined),
+                                        ),
+                                      ),
+                                    ),
+                                    Positioned(
+                                      top: 3,
+                                      left: 3,
+                                      child: IconButton(
+                                        visualDensity: VisualDensity.compact,
+                                        style: IconButton.styleFrom(
+                                          backgroundColor: Colors.black54,
+                                          foregroundColor: Colors.white,
+                                        ),
+                                        onPressed: _saving
+                                            ? null
+                                            : () => _removePortfolioImage(image['path']!),
+                                        icon: const Icon(Icons.delete_outline, size: 18),
+                                      ),
+                                    ),
+                                  ],
+                                );
+                              },
+                            ),
+                        ],
                       ],
                     ),
                   ),
