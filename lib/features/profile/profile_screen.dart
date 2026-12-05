@@ -540,6 +540,10 @@ class _ProfileScreenState extends State<ProfileScreen> {
                             icon: const Icon(Icons.add_photo_alternate_outlined),
                             label: const Text('افزودن تصاویر نمونه‌کار'),
                           ),
+                          const Text(
+                            'حداکثر ۱۲ تصویر؛ حجم هر تصویر پس از فشرده‌سازی باید حداکثر ۵۱۲ کیلوبایت باشد.',
+                            style: TextStyle(fontSize: 12, color: Colors.black54),
+                          ),
                           if (_portfolioImages.isNotEmpty)
                             GridView.builder(
                               shrinkWrap: true,
