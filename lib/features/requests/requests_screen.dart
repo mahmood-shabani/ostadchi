@@ -71,10 +71,47 @@ class _RequestsScreenState extends State<RequestsScreen> {
                   separatorBuilder: (_, __) => const SizedBox(height: 10),
                   itemBuilder: (context, index) {
                     final row = rows[index];
+                    final images = (row['images'] as List?) ?? const [];
                     return Card(
-                      child: ListTile(
-                        title: Text(row['title']?.toString() ?? 'درخواست'),
-                        subtitle: Text('${(row['cities'] as Map?)?['name'] ?? ''} • ${row['status'] ?? ''}'),
+                      child: Padding(
+                        padding: const EdgeInsets.symmetric(vertical: 6),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            ListTile(
+                              title: Text(row['title']?.toString() ?? 'درخواست'),
+                              subtitle: Text('${(row['cities'] as Map?)?['name'] ?? ''} • ${row['status'] ?? ''}'),
+                            ),
+                            if (images.isNotEmpty)
+                              SizedBox(
+                                height: 82,
+                                child: ListView.separated(
+                                  padding: const EdgeInsets.symmetric(horizontal: 16),
+                                  scrollDirection: Axis.horizontal,
+                                  itemCount: images.length,
+                                  separatorBuilder: (_, __) => const SizedBox(width: 8),
+                                  itemBuilder: (context, imageIndex) {
+                                    final url = images[imageIndex]['url']?.toString() ?? '';
+                                    return ClipRRect(
+                                      borderRadius: BorderRadius.circular(8),
+                                      child: Image.network(
+                                        url,
+                                        width: 82,
+                                        height: 82,
+                                        fit: BoxFit.cover,
+                                        errorBuilder: (_, __, ___) => const SizedBox(
+                                          width: 82,
+                                          height: 82,
+                                          child: Icon(Icons.broken_image_outlined),
+                                        ),
+                                      ),
+                                    );
+                                  },
+                                ),
+                              ),
+                            if (images.isNotEmpty) const SizedBox(height: 10),
+                          ],
+                        ),
                       ),
                     );
                   },
