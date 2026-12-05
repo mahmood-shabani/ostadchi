@@ -126,6 +126,13 @@ class _CreateRequestScreenState extends State<CreateRequestScreen> {
       _show('پایگاه داده هنوز فعال و پیکربندی نشده است؛ درخواست ذخیره نشد.');
       return;
     }
+    for (final image in _projectImages) {
+      final bytes = await image.readAsBytes();
+      if (bytes.length > MediaStorageService.maxImageBytes) {
+        _show('حجم هر تصویر باید حداکثر ۵۱۲ کیلوبایت باشد. تصویر بزرگ‌تر را حذف یا کوچک‌تر انتخاب کنید.');
+        return;
+      }
+    }
     setState(() => _busy = true);
     try {
       final projectId = await _repository.createWorkRequest(
