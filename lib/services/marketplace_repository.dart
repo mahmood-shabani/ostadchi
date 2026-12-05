@@ -2,6 +2,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../core/app_config.dart';
 import '../models/worker.dart';
+import 'media_storage_service.dart';
 
 class MarketplaceRepository {
   bool get isOnline => AppConfig.isSupabaseConfigured;
@@ -141,7 +142,7 @@ class MarketplaceRepository {
         .toList();
   }
 
-  Future<void> createWorkRequest({
+  Future<String> createWorkRequest({
     required String title,
     required String description,
     required String cityId,
@@ -155,7 +156,7 @@ class MarketplaceRepository {
     if (resolvedCategoryId == null) {
       throw StateError('برای این دسته‌بندی هنوز شناسه‌ای در پایگاه داده تعریف نشده است.');
     }
-    await _client.from('projects').insert({
+    final row = await _client.from('projects').insert({
       'customer_id': user.id,
       'city_id': cityId,
       'title': title,
@@ -163,8 +164,18 @@ class MarketplaceRepository {
       'category_id': resolvedCategoryId,
       'target_worker_id': workerId,
       'status': 'open',
-    });
+    }).select('id').single();
+    return row['id'].toString();
   }
+
+  Future<void> uploadProjectImages(
+    String projectId,
+    List<XFile> images,
+  ) =>
+      MediaStorageService().uploadProjectImages(projectId, images);
+
+  Future<List<Map<String, String>>> getProjectImages(String projectId) =>
+      MediaStorageService().getMyProjectImages(projectId);
 
   Future<List<Map<String, dynamic>>> getMyRequests() async {
     if (!isOnline || _client.auth.currentUser == null) return [];
