@@ -5,7 +5,7 @@ const PAGES = {
 
 async function handle(request, event) {
   const url = new URL(request.url);
-  const key = url.pathname.replace(/\\/+$/, "") || "/";
+  const key = url.pathname.endsWith("/") ? url.pathname.slice(0, -1) : url.pathname;
   const source = PAGES[key];
   if (!source) return new Response("Not found", { status: 404 });
 
