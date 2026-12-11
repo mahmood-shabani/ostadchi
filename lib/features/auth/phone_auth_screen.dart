@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 import '../../core/app_config.dart';
 
@@ -15,6 +16,18 @@ class _PhoneAuthScreenState extends State<PhoneAuthScreen> {
   final _otpController = TextEditingController();
   bool _otpSent = false;
   bool _busy = false;
+  bool _acceptedTerms = false;
+  bool _acceptedPrivacy = false;
+
+  static const String _termsVersion = '1.0.0';
+  static const String _privacyVersion = '1.0.0';
+  static const String _termsUrl = 'https://ostadchiapp.ir/terms';
+  static const String _privacyUrl = 'https://ostadchiapp.ir/privacy';
+
+  Future<void> _openLegalDocument(String url) async {
+    final opened = await launchUrl(Uri.parse(url), mode: LaunchMode.externalApplication);
+    if (!opened && mounted) _message('باز کردن صفحه ممکن نشد. اتصال اینترنت را بررسی کنید.');
+  }
 
   @override
   void dispose() {
@@ -24,6 +37,10 @@ class _PhoneAuthScreenState extends State<PhoneAuthScreen> {
   }
 
   Future<void> _sendOtp() async {
+    if (!_acceptedTerms || !_acceptedPrivacy) {
+      _message('برای ادامه، شرایط استفاده و سیاست حفظ حریم خصوصی را بپذیرید.');
+      return;
+    }
     if (!AppConfig.isSupabaseConfigured) {
       _message('اتصال سامانه هنوز تنظیم نشده است. ورود پیامکی فعلاً فعال نیست.');
       return;
@@ -66,6 +83,9 @@ class _PhoneAuthScreenState extends State<PhoneAuthScreen> {
         await Supabase.instance.client.from('profiles').upsert({
           'id': user.id,
           'phone': user.phone,
+          'terms_version': _termsVersion,
+          'privacy_version': _privacyVersion,
+          'legal_accepted_at': DateTime.now().toUtc().toIso8601String(),
         }, onConflict: 'id');
       }
       if (!mounted) return;
@@ -112,6 +132,37 @@ class _PhoneAuthScreenState extends State<PhoneAuthScreen> {
               prefixIcon: Icon(Icons.phone_android),
             ),
           ),
+          const SizedBox(height: 14),
+          CheckboxListTile(
+            contentPadding: EdgeInsets.zero,
+            controlAffinity: ListTileControlAffinity.leading,
+            value: _acceptedTerms,
+            onChanged: _busy ? null : (value) => setState(() => _acceptedTerms = value ?? false),
+            title: const Text('شرایط استفاده از استادچی را می‌پذیرم.'),
+          ),
+          Align(
+            alignment: Alignment.centerRight,
+            child: TextButton.icon(
+              onPressed: () => _openLegalDocument(_termsUrl),
+              icon: const Icon(Icons.open_in_new, size: 16),
+              label: const Text('مطالعه شرایط و قوانین استفاده'),
+            ),
+          ),
+          CheckboxListTile(
+            contentPadding: EdgeInsets.zero,
+            controlAffinity: ListTileControlAffinity.leading,
+            value: _acceptedPrivacy,
+            onChanged: _busy ? null : (value) => setState(() => _acceptedPrivacy = value ?? false),
+            title: const Text('سیاست حفظ حریم خصوصی را خوانده‌ام و می‌پذیرم.'),
+          ),
+          Align(
+            alignment: Alignment.centerRight,
+            child: TextButton.icon(
+              onPressed: () => _openLegalDocument(_privacyUrl),
+              icon: const Icon(Icons.open_in_new, size: 16),
+              label: const Text('مطالعه سیاست حفظ حریم خصوصی'),
+            ),
+          ),
           if (_otpSent) ...[
             const SizedBox(height: 14),
             TextField(
@@ -126,7 +177,7 @@ class _PhoneAuthScreenState extends State<PhoneAuthScreen> {
           ],
           const SizedBox(height: 16),
           FilledButton(
-            onPressed: _busy ? null : (_otpSent ? _verifyOtp : _sendOtp),
+            onPressed: _busy || !_acceptedTerms || !_acceptedPrivacy ? null : (_otpSent ? _verifyOtp : _sendOtp),
             child: _busy
                 ? const SizedBox(
                     height: 20,
@@ -137,7 +188,7 @@ class _PhoneAuthScreenState extends State<PhoneAuthScreen> {
           ),
           if (_otpSent)
             TextButton(
-              onPressed: _busy ? null : _sendOtp,
+              onPressed: _busy || !_acceptedTerms || !_acceptedPrivacy ? null : _sendOtp,
               child: const Text('ارسال دوباره کد'),
             ),
         ],
