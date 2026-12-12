@@ -154,7 +154,7 @@ class _HomeScreenState extends State<HomeScreen> {
                         crossAxisCount: columns,
                         crossAxisSpacing: 12,
                         mainAxisSpacing: 12,
-                        childAspectRatio: columns == 2 ? 2.35 : 2.15,
+                        childAspectRatio: columns == 2 ? 2.75 : 2.45,
                       ),
                       itemBuilder: (context, index) {
                         final category = serviceCategories[index];
