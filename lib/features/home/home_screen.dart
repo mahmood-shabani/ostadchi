@@ -166,7 +166,7 @@ class _HomeScreenState extends State<HomeScreen> {
                             borderRadius: BorderRadius.circular(12),
                             onTap: () => _openSearch(categoryId: category.id),
                             child: Container(
-                              padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 7),
+                              padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 2),
                               decoration: BoxDecoration(
                                 borderRadius: BorderRadius.circular(12),
                                 border: Border.all(
