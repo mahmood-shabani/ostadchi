@@ -220,7 +220,7 @@ class _WorkerFeedbackPanelState extends State<WorkerFeedbackPanel> {
                 );
               }
               if (snapshot.hasError) return const Text('دریافت نظرها ممکن نیست.');
-              final rows = snapshot.data ?? [];
+              final rows = (snapshot.data ?? []).take(20).toList();
               if (rows.isEmpty) return const Text('هنوز نظری برای این استادکار ثبت نشده است.');
               return Column(children: rows.map((row) {
                 final rating = (row['rating'] as num?)?.toInt() ?? 0;
