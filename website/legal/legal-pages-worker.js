@@ -1,3 +1,14 @@
+const SUPABASE_URL = "https://lvadrcplahdvfwrunkce.supabase.co";
+const SUPABASE_PUBLIC_KEY = "sb_publishable_q14BdoqW6BBRrfGoGoyoUw_ig9AIHoc";
+async function latestRelease() {
+  const response = await fetch(SUPABASE_URL + "/rest/v1/app_releases?select=version,build_number,release_notes,object_path,file_size,published_at&is_current=eq.true&limit=1", {
+    headers: { "apikey": SUPABASE_PUBLIC_KEY, "authorization": "Bearer " + SUPABASE_PUBLIC_KEY }
+  });
+  if (!response.ok) throw new Error("release lookup failed");
+  const rows = await response.json();
+  return rows[0] || null;
+}
+
 const PAGES = {
   "/privacy": "https://raw.githubusercontent.com/mahmood-shabani/ostadchi/main/website/legal/privacy.html",
   "/terms": "https://raw.githubusercontent.com/mahmood-shabani/ostadchi/main/website/legal/terms.html"
@@ -64,6 +75,7 @@ footer{background:#0d2336;color:#d4e1ea;padding:42px 0 22px}
 .foot-grid{display:grid;grid-template-columns:1.3fr .7fr 1fr;gap:30px}.foot-brand{color:white;font-size:20px;font-weight:bold}.foot-grid p,.foot-grid a{font-size:13px;color:#a9bdcc}.foot-grid h3{font-size:14px;color:white;margin:0 0 10px}.foot-links{display:grid;gap:5px}.copyright{border-top:1px solid #ffffff1c;margin-top:28px;padding-top:15px;color:#8ca4b5;font-size:11px}
 @media(max-width:760px){.links{display:none}.hero{padding:55px 0}.hero-grid{grid-template-columns:1fr;gap:15px}.visual{min-height:230px}.orbit{width:210px;height:210px}.orbit-core{width:130px;height:130px;font-size:46px}.cards{grid-template-columns:repeat(2,1fr)}.steps{grid-template-columns:1fr;gap:0}.callout{display:block}.callout a{display:inline-block;margin-top:18px}.foot-grid{grid-template-columns:1fr;gap:18px}section{padding:55px 0}}
 @media(max-width:460px){.cards{grid-template-columns:1fr}.wrap{width:min(100% - 30px,1120px)}h1{font-size:31px}.hero p{font-size:15px}}
+.download-section{padding:58px 0;background:#f5f8fb}.download-card{display:flex;align-items:center;gap:22px;padding:27px;border:1px solid #dfe9f0;border-radius:22px;background:#fff;box-shadow:0 12px 35px #102a4309}.download-icon{width:66px;height:66px;flex:0 0 66px;border-radius:20px;background:#e8f6f2;color:#13856f;display:grid;place-items:center;font-size:31px}.download-copy{flex:1;min-width:0}.download-copy h2{margin:4px 0;color:var(--navy);font-size:23px}.download-copy p{margin:0;color:var(--muted);font-size:13px}.release-meta{margin-top:10px;color:#365b77;font-size:12px;font-weight:bold}.release-notes{margin-top:5px;color:#718096;font-size:12px;white-space:pre-line}.download-button{display:inline-flex;align-items:center;justify-content:center;background:var(--teal);color:white;padding:13px 20px;border-radius:12px;white-space:nowrap;font-size:14px;font-weight:bold}.download-button.disabled{background:#aab7c4;pointer-events:none}.download-help{margin:12px 4px 0;color:#7a8a9b;font-size:11px}@media(max-width:600px){.download-card{display:grid;grid-template-columns:58px 1fr;gap:13px;padding:18px}.download-icon{width:58px;height:58px;flex-basis:58px}.download-copy h2{font-size:19px}.download-button{grid-column:1/-1;width:100%}}
 </style>
 </head>
 <body>
@@ -79,6 +91,11 @@ footer{background:#0d2336;color:#d4e1ea;padding:42px 0 22px}
 <div class="hero-actions"><a class="btn btn-light" href="#categories">آشنایی با حوزه‌های فعالیت</a><a class="btn btn-outline" href="mailto:ostadchiapp@gmail.com">تماس با استادچی</a></div></div>
 <div class="visual" aria-hidden="true"><div class="orbit"><div class="orbit-core">⚒</div></div><div class="float f1">🛠 مهارت و تخصص</div><div class="float f2">📍 جست‌وجوی استادکار</div><div class="float f3">🤝 ارتباط آسان</div></div>
 </div></section>
+<section class="download-section" id="download"><div class="wrap"><div class="download-card">
+<div class="download-icon">⬇</div><div class="download-copy"><span class="kicker">دریافت اپلیکیشن</span><h2>دانلود مستقیم استادچی</h2><p>آخرین نسخه رسمی برنامه اندروید را مستقیماً از وب‌سایت استادچی دریافت و نصب کنید.</p>
+<div id="release-meta" class="release-meta">در حال بررسی آخرین نسخه…</div><div id="release-notes" class="release-notes"></div></div>
+<a id="download-button" class="download-button disabled" href="#" aria-disabled="true">در حال دریافت اطلاعات…</a>
+</div><p class="download-help">پس از دانلود فایل APK، آن را باز کنید و مراحل نصب را انجام دهید. برای به‌روزرسانی، فایل را با امضای رسمی استادچی نصب کنید.</p></div></section>
 <section class="categories" id="categories"><div class="wrap">
 <div class="section-head"><span class="kicker">حوزه‌های خدمات</span><h2>استادچی برای چه کارهایی است؟</h2><p>از خدمات فنی و تعمیراتی تا کارهای ساختمانی؛ حوزه‌های متنوع مهارتی در یک بستر.</p></div>
 <div class="cards">
@@ -98,11 +115,45 @@ footer{background:#0d2336;color:#d4e1ea;padding:42px 0 22px}
 <div><h3>دسترسی سریع</h3><div class="foot-links"><a href="#about">درباره استادچی</a><a href="#categories">حوزه‌های فعالیت</a><a href="/terms">شرایط و قوانین استفاده</a><a href="/privacy">سیاست حفظ حریم خصوصی</a></div></div>
 <div><h3>ارتباط با ما</h3><div class="foot-links"><a href="mailto:ostadchiapp@gmail.com">ostadchiapp@gmail.com</a><span>پشتیبانی و پیگیری درخواست‌ها</span></div></div>
 </div><div class="copyright">© کلیه حقوق این وب‌سایت متعلق به استادچی است.</div></div></footer>
+<script>
+(async function(){
+ const meta=document.getElementById('release-meta');
+ const notes=document.getElementById('release-notes');
+ const button=document.getElementById('download-button');
+ try{
+  const response=await fetch('/api/latest-release',{cache:'no-store'});
+  if(!response.ok)throw new Error('not available');
+  const release=await response.json();
+  if(!release){meta.textContent='هنوز نسخه‌ای برای دانلود منتشر نشده است.';button.textContent='به‌زودی';return;}
+  meta.textContent='نسخه '+release.version+' · ساخت '+release.build_number+' · '+(Number(release.file_size)/1024/1024).toFixed(1)+' مگابایت';
+  notes.textContent=release.release_notes||'آخرین نسخه رسمی استادچی';
+  button.href='/download';button.textContent='دانلود فایل APK';button.classList.remove('disabled');button.removeAttribute('aria-disabled');
+ }catch(e){meta.textContent='اطلاعات نسخه فعلاً در دسترس نیست. لطفاً کمی بعد دوباره تلاش کنید.';button.textContent='دانلود موقتاً در دسترس نیست';}
+})();
+</script>
 </body></html>`;
 
 async function handle(request, event) {
   const url = new URL(request.url);
   const key = url.pathname.endsWith("/") ? url.pathname.slice(0, -1) : url.pathname;
+  if (key === "/api/latest-release") {
+    try {
+      const release = await latestRelease();
+      return new Response(JSON.stringify(release), {headers:{"content-type":"application/json; charset=utf-8","cache-control":"no-store","x-content-type-options":"nosniff"}});
+    } catch (_) {
+      return new Response(JSON.stringify({error:"release_unavailable"}), {status:503,headers:{"content-type":"application/json; charset=utf-8","cache-control":"no-store"}});
+    }
+  }
+  if (key === "/download") {
+    try {
+      const release = await latestRelease();
+      if (!release) return new Response("هنوز نسخه‌ای برای دانلود منتشر نشده است.", {status:404,headers:{"content-type":"text/plain; charset=utf-8"}});
+      const objectPath = release.object_path.split("/").map(encodeURIComponent).join("/");
+      return Response.redirect(SUPABASE_URL + "/storage/v1/object/public/app-releases/" + objectPath, 302);
+    } catch (_) {
+      return new Response("دریافت فایل در حال حاضر ممکن نیست.", {status:503,headers:{"content-type":"text/plain; charset=utf-8"}});
+    }
+  }
   if (key === "/robots.txt") {
     return new Response("User-agent: *\\nAllow: /\\nSitemap: https://ostadchiapp.ir/sitemap.xml\\n", {headers:{"content-type":"text/plain; charset=utf-8","cache-control":"public, max-age=3600"}});
   }
