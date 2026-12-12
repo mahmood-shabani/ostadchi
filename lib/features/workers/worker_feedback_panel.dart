@@ -191,14 +191,24 @@ class _WorkerFeedbackPanelState extends State<WorkerFeedbackPanel> {
       child: Padding(
         padding: const EdgeInsets.all(16),
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          Row(children: [
-            const Expanded(child: Text('امتیاز و نظر کاربران',
-                style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold))),
-            const Icon(Icons.star, color: Colors.amber, size: 19),
-            Text(widget.worker.reviewCount == 0
-                ? 'بدون امتیاز'
-                : widget.worker.rating.toStringAsFixed(1) + ' از ۵'),
-          ]),
+          FutureBuilder<List<Map<String, dynamic>>>(
+            future: _reviews,
+            builder: (context, snapshot) {
+              final rows = snapshot.data ?? [];
+              final total = rows.length;
+              final average = total == 0
+                  ? 0.0
+                  : rows.fold<double>(0, (sum, row) =>
+                      sum + ((row['rating'] as num?)?.toDouble() ?? 0)) / total;
+              return Row(children: [
+                const Expanded(child: Text('امتیاز و نظر کاربران',
+                    style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold))),
+                const Icon(Icons.star, color: Colors.amber, size: 19),
+                Text(total == 0 ? 'بدون امتیاز'
+                    : average.toStringAsFixed(1) + ' از ۵  (' + total.toString() + ')'),
+              ]);
+            },
+          ),
           const SizedBox(height: 8),
           FutureBuilder<List<Map<String, dynamic>>>(
             future: _reviews,
