@@ -25,7 +25,6 @@ class _HomeScreenState extends State<HomeScreen> {
   final _repository = MarketplaceRepository();
   late Future<List<Worker>> _workers;
 
-
   @override
   void initState() {
     super.initState();
@@ -145,62 +144,48 @@ class _HomeScreenState extends State<HomeScreen> {
                 ),
                 LayoutBuilder(
                   builder: (context, constraints) {
-                    final columns = constraints.maxWidth >= 520 ? 3 : 2;
+                    final colors = Theme.of(context).colorScheme;
                     return GridView.builder(
                       shrinkWrap: true,
                       physics: const NeverScrollableScrollPhysics(),
                       itemCount: serviceCategories.length,
-                      gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                        crossAxisCount: columns,
-                        crossAxisSpacing: 12,
-                        mainAxisSpacing: 12,
-                        childAspectRatio: columns == 2 ? 2.75 : 2.45,
+                      gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                        crossAxisCount: 4,
+                        crossAxisSpacing: 6,
+                        mainAxisSpacing: 14,
+                        childAspectRatio: 0.78,
                       ),
                       itemBuilder: (context, index) {
                         final category = serviceCategories[index];
-                        final colors = Theme.of(context).colorScheme;
                         return Material(
-                          color: colors.surface,
-                          borderRadius: BorderRadius.circular(12),
+                          color: Colors.transparent,
                           child: InkWell(
-                            borderRadius: BorderRadius.circular(12),
+                            borderRadius: BorderRadius.circular(10),
                             onTap: () => _openSearch(categoryId: category.id),
-                            child: Container(
-                              padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 2),
-                              decoration: BoxDecoration(
-                                borderRadius: BorderRadius.circular(12),
-                                border: Border.all(
-                                  color: colors.outlineVariant.withValues(alpha: 0.8),
-                                ),
-                              ),
-                              child: Row(
-                                textDirection: TextDirection.rtl,
+                            child: Padding(
+                              padding: const EdgeInsets.symmetric(horizontal: 2, vertical: 3),
+                              child: Column(
+                                mainAxisAlignment: MainAxisAlignment.start,
                                 children: [
-                                  Container(
-                                    width: 32,
-                                    height: 32,
-                                    decoration: BoxDecoration(
-                                      color: colors.primaryContainer.withValues(alpha: 0.75),
-                                      borderRadius: BorderRadius.circular(9),
-                                    ),
+                                  SizedBox(
+                                    width: 42,
+                                    height: 42,
                                     child: Icon(
                                       category.icon,
                                       color: colors.primary,
-                                      size: 18,
+                                      size: 36,
                                     ),
                                   ),
-                                  const SizedBox(width: 8),
-                                  Expanded(
-                                    child: Text(
-                                      category.title,
-                                      maxLines: 2,
-                                      overflow: TextOverflow.ellipsis,
-                                      textAlign: TextAlign.right,
-                                      style: const TextStyle(
-                                        fontWeight: FontWeight.w600,
-                                        fontSize: 12,
-                                        height: 1.25,
-                                      ),
+                                  const SizedBox(height: 7),
+                                  Text(
+                                    category.title,
+                                    maxLines: 2,
+                                    overflow: TextOverflow.ellipsis,
+                                    textAlign: TextAlign.center,
+                                    style: const TextStyle(
+                                      fontWeight: FontWeight.w600,
+                                      fontSize: 12,
+                                      height: 1.2,
                                     ),
                                   ),
                                 ],
