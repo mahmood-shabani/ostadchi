@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../models/worker.dart';
 import '../../services/media_storage_service.dart';
+import 'worker_feedback_panel.dart';
 import '../auth/phone_auth_screen.dart';
 import '../requests/create_request_screen.dart';
 
@@ -171,6 +172,8 @@ class _WorkerDetailScreenState extends State<WorkerDetailScreen> {
           _section('سابقه کاری', '${worker.experienceYears} سال تجربه'),
           const SizedBox(height: 12),
           _portfolioSection(),
+          const SizedBox(height: 12),
+          WorkerFeedbackPanel(worker: worker),
           const SizedBox(height: 18),
           FilledButton.icon(
             onPressed: () {
