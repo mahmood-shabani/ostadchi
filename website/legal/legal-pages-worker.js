@@ -8,8 +8,24 @@ const HOME = `<!doctype html>
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#102a43">
-<meta name="description" content="استادچی؛ بستری برای جست‌وجوی استادکاران، معرفی مهارت‌ها و ارتباط کاربران با متخصصان خدمات مختلف.">
-<title>استادچی | مهارت، تخصص، ارتباط</title>
+<meta name="description" content="استادچی (Ostadchi)؛ سامانه معرفی استادکاران و جست‌وجوی متخصصان خدمات فنی، خودرو، ساختمانی، تراشکاری و لوازم یدکی در ایران.">
+<meta name="keywords" content="استادچی, استاد چی, Ostadchi, استادکار, استادکاران, جستجوی استادکار, خدمات فنی, تعمیرکار, متخصص خدمات, خدمات ساختمانی">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://ostadchiapp.ir/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fa_IR">
+<meta property="og:site_name" content="استادچی | Ostadchi">
+<meta property="og:title" content="استادچی | جست‌وجو و معرفی استادکاران">
+<meta property="og:description" content="استادچی؛ بستری برای معرفی مهارت‌ها و ارتباط کاربران با استادکاران و متخصصان خدمات.">
+<meta property="og:url" content="https://ostadchiapp.ir/">
+<meta name="twitter:card" content="summary">
+<title>استادچی (Ostadchi) | جست‌وجو و معرفی استادکاران</title>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Organization","name":"استادچی","alternateName":["Ostadchi","استاد چی"],"url":"https://ostadchiapp.ir/","email":"ostadchiapp@gmail.com","description":"بستری برای معرفی استادکاران و ارتباط کاربران با متخصصان خدمات مختلف در ایران.","inLanguage":"fa-IR"}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebSite","name":"استادچی","alternateName":"Ostadchi","url":"https://ostadchiapp.ir/","inLanguage":"fa-IR"}
+</script>
 <style>
 :root{--navy:#102a43;--blue:#176b87;--teal:#20a38a;--ink:#243b53;--muted:#627d98;--paper:#f5f8fb;--line:#e3ebf2}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Tahoma,Arial,sans-serif;color:var(--ink);line-height:2;background:#fff}
@@ -87,6 +103,18 @@ footer{background:#0d2336;color:#d4e1ea;padding:42px 0 22px}
 async function handle(request, event) {
   const url = new URL(request.url);
   const key = url.pathname.endsWith("/") ? url.pathname.slice(0, -1) : url.pathname;
+  if (key === "/robots.txt") {
+    return new Response("User-agent: *\\nAllow: /\\nSitemap: https://ostadchiapp.ir/sitemap.xml\\n", {headers:{"content-type":"text/plain; charset=utf-8","cache-control":"public, max-age=3600"}});
+  }
+  if (key === "/sitemap.xml") {
+    const xml = '<?xml version="1.0" encoding="UTF-8"?>' +
+      '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' +
+      '<url><loc>https://ostadchiapp.ir/</loc></url>' +
+      '<url><loc>https://ostadchiapp.ir/terms</loc></url>' +
+      '<url><loc>https://ostadchiapp.ir/privacy</loc></url>' +
+      '</urlset>';
+    return new Response(xml, {headers:{"content-type":"application/xml; charset=utf-8","cache-control":"public, max-age=3600"}});
+  }
   if (key === "" || key === "/") {
     return new Response(HOME, {headers:{"content-type":"text/html; charset=utf-8","cache-control":"public, max-age=300","x-content-type-options":"nosniff","referrer-policy":"strict-origin-when-cross-origin"}});
   }
