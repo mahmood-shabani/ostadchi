@@ -56,8 +56,8 @@ class _PhoneAuthScreenState extends State<PhoneAuthScreen> {
       if (!mounted) return;
       setState(() => _otpSent = true);
       _message('کد تأیید ارسال شد.');
-    } catch (error) {
-      _message('ارسال کد انجام نشد: $error');
+    } catch (_) {
+      _message('ارسال کد تأیید ناموفق بود؛ دوباره تلاش کنید.');
     } finally {
       if (mounted) setState(() => _busy = false);
     }
@@ -90,8 +90,8 @@ class _PhoneAuthScreenState extends State<PhoneAuthScreen> {
       }
       if (!mounted) return;
       Navigator.of(context).pop(true);
-    } catch (error) {
-      _message('کد تأیید نشد: $error');
+    } catch (_) {
+      _message('کد تأیید معتبر نیست یا ورود انجام نشد.');
     } finally {
       if (mounted) setState(() => _busy = false);
     }
