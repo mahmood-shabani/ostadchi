@@ -10,8 +10,7 @@ class WorkerFeedbackService {
     final rows = await _client.from('reviews')
         .select('rating, comment, created_at')
         .eq('worker_id', profile['id'])
-        .order('created_at', ascending: false)
-        .limit(20);
+        .order('created_at', ascending: false);
     return List<Map<String, dynamic>>.from(rows);
   }
 
