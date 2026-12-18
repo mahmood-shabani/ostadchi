@@ -72,16 +72,19 @@ jobs:
       - name: Get dependencies
         run: flutter pub get
 
-      - name: Install image conversion dependency
-        run: python -m pip install --upgrade Pillow
+      - name: Install SVG conversion dependency
+        run: python -m pip install --upgrade CairoSVG
 
-      - name: Convert selected icon to PNG
+      - name: Convert selected SVG icon to PNG
         run: |
           python - <<'PY'
-          from PIL import Image
-          image = Image.open('assets/icon/ostadchi_icon.jpg').convert('RGBA')
-          image.save('assets/icon/ostadchi_icon.png', format='PNG', optimize=True)
-          Image.open('assets/icon/ostadchi_icon.png').verify()
+          import cairosvg
+          cairosvg.svg2png(
+              url='assets/icon/maharat_o_niaz_icon.svg',
+              write_to='assets/icon/maharat_o_niaz_icon.png',
+              output_width=1024,
+              output_height=1024,
+          )
           PY
 
       - name: Generate Android launcher icon
