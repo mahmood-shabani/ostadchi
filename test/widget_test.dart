@@ -12,7 +12,7 @@ void main() {
     await tester.pumpWidget(const OstadchiApp());
     await tester.pumpAndSettle();
 
-    expect(find.text('استادچی'), findsOneWidget);
+    expect(find.text('مهارت و نیاز'), findsOneWidget);
     expect(find.text('خانه'), findsOneWidget);
     expect(find.text('جست‌وجو'), findsOneWidget);
     expect(find.text('درخواست‌ها'), findsOneWidget);
