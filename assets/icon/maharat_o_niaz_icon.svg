@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+<defs>
+ <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#08BDF4"/><stop offset=".34" stop-color="#0756D9"/><stop offset=".72" stop-color="#001B68"/><stop offset="1" stop-color="#000B3D"/></linearGradient>
+ <linearGradient id="top" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0CBDF4"/><stop offset=".52" stop-color="#0870E9"/><stop offset="1" stop-color="#062A9C"/></linearGradient>
+ <linearGradient id="white" x1="0" y1="0" x2="0.8" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".55" stop-color="#F7FAFF"/><stop offset="1" stop-color="#B9D2FF"/></linearGradient>
+ <linearGradient id="cyan" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#75F3FF"/><stop offset=".48" stop-color="#16C7F4"/><stop offset="1" stop-color="#0873F1"/></linearGradient>
+ <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="18"/></filter>
+</defs>
+<rect x="16" y="16" width="992" height="992" rx="190" fill="url(#bg)"/>
+<path d="M75 310C250 88 574 32 905 145C758 113 545 169 388 326L185 530C127 588 81 555 81 502C81 438 112 384 175 325Z" fill="url(#top)" opacity=".92"/>
+<path d="M160 604C252 491 327 400 393 344C457 289 517 294 575 350L752 521C791 559 829 557 868 518L923 463C899 558 839 649 760 717C702 766 636 765 577 709L398 539C361 504 326 508 292 543L160 680C126 716 88 701 88 661C88 638 111 615 160 604Z" fill="#00104D" opacity=".48" filter="url(#shadow)"/>
+<path d="M112 624C208 510 289 414 361 351C425 295 492 299 551 354L729 520C769 557 808 555 847 516L906 457C881 550 825 632 750 697C689 751 622 751 562 695L382 526C344 491 310 496 276 531L139 670C106 703 75 688 75 652C75 641 88 628 112 624Z" fill="url(#white)"/>
+<path d="M492 356C550 297 619 297 680 352L853 511C894 549 930 546 968 508C951 588 902 654 840 702C786 744 722 739 664 685L573 600C541 570 508 550 474 535L548 463C576 436 606 437 635 463L741 558C768 582 792 579 817 554L851 520L657 347C617 312 583 313 546 350L499 397L440 343Z" fill="url(#cyan)"/>
+<path d="M112 624C208 510 289 414 361 351C425 295 492 299 551 354L729 520C769 557 808 555 847 516" fill="none" stroke="#FFFFFF" stroke-opacity=".42" stroke-width="12" stroke-linecap="round"/>
+<path d="M499 397L546 350C583 313 617 312 657 347L851 520" fill="none" stroke="#8AF5FF" stroke-opacity=".55" stroke-width="10" stroke-linecap="round"/>
+</svg>
