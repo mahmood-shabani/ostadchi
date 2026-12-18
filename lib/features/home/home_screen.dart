@@ -97,7 +97,7 @@ class _HomeScreenState extends State<HomeScreen> {
       slivers: [
         SliverAppBar(
           pinned: true,
-          title: const Text('استادچی', style: TextStyle(fontWeight: FontWeight.bold)),
+          title: const Text('مهارت و نیاز', style: TextStyle(fontWeight: FontWeight.bold)),
           actions: [
             TextButton.icon(
               onPressed: _chooseCity,
@@ -263,7 +263,7 @@ class _HomeScreenState extends State<HomeScreen> {
                 ),
                 const SizedBox(height: 16),
                 const Text(
-                  'استادچی | انتخاب آگاهانه استادکار',
+                  'مهارت و نیاز | انتخاب آگاهانه استادکار',
                   textAlign: TextAlign.center,
                   style: TextStyle(fontSize: 11, color: Colors.black54),
                 ),
