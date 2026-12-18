@@ -9,7 +9,7 @@ class OstadchiApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'استادچی',
+      title: 'مهارت و نیاز',
       debugShowCheckedModeBanner: false,
       theme: AppTheme.light,
       home: const Directionality(
