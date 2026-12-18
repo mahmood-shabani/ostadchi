@@ -261,12 +261,6 @@ class _HomeScreenState extends State<HomeScreen> {
                     label: const Text('ثبت درخواست جدید'),
                   ),
                 ),
-                const SizedBox(height: 16),
-                const Text(
-                  'مهارت و نیاز | انتخاب آگاهانه استادکار',
-                  textAlign: TextAlign.center,
-                  style: TextStyle(fontSize: 11, color: Colors.black54),
-                ),
               ],
             ),
           ),
