@@ -113,7 +113,7 @@ class _PhoneAuthScreenState extends State<PhoneAuthScreen> {
           const Icon(Icons.lock_person_outlined, size: 64),
           const SizedBox(height: 16),
           const Text(
-            'با شماره تلفن وارد استادچی شوید',
+            'با شماره تلفن وارد مهارت و نیاز شوید',
             textAlign: TextAlign.center,
             style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
           ),
@@ -138,7 +138,7 @@ class _PhoneAuthScreenState extends State<PhoneAuthScreen> {
             controlAffinity: ListTileControlAffinity.leading,
             value: _acceptedTerms,
             onChanged: _busy ? null : (value) => setState(() => _acceptedTerms = value ?? false),
-            title: const Text('شرایط استفاده از استادچی را می‌پذیرم.'),
+            title: const Text('شرایط استفاده از مهارت و نیاز را می‌پذیرم.'),
           ),
           Align(
             alignment: Alignment.centerRight,
