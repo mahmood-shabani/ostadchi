@@ -22,20 +22,20 @@ const HOME = `<!doctype html>
 <meta name="description" content="مهارت و نیاز (MAHARAT O NIAZ)؛ سامانه معرفی استادکاران و جست‌وجوی متخصصان خدمات فنی، خودرو، ساختمانی، تراشکاری و لوازم یدکی در ایران.">
 <meta name="keywords" content="مهارت و نیاز, استاد چی, MAHARAT O NIAZ, استادکار, استادکاران, جستجوی استادکار, خدمات فنی, تعمیرکار, متخصص خدمات, خدمات ساختمانی">
 <meta name="robots" content="index,follow,max-image-preview:large">
-<link rel="canonical" href="https://ostadchiapp.ir/">
+<link rel="canonical" href="https://maharatoniaz.ir/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="fa_IR">
 <meta property="og:site_name" content="مهارت و نیاز | MAHARAT O NIAZ">
 <meta property="og:title" content="مهارت و نیاز | جست‌وجو و معرفی استادکاران">
 <meta property="og:description" content="مهارت و نیاز؛ بستری برای معرفی مهارت‌ها و ارتباط کاربران با استادکاران و متخصصان خدمات.">
-<meta property="og:url" content="https://ostadchiapp.ir/">
+<meta property="og:url" content="https://maharatoniaz.ir/">
 <meta name="twitter:card" content="summary">
 <title>مهارت و نیاز (MAHARAT O NIAZ) | جست‌وجو و معرفی استادکاران</title>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Organization","name":"مهارت و نیاز","alternateName":["MAHARAT O NIAZ","استاد چی"],"url":"https://ostadchiapp.ir/","email":"ostadchiapp@gmail.com","description":"بستری برای معرفی استادکاران و ارتباط کاربران با متخصصان خدمات مختلف در ایران.","inLanguage":"fa-IR"}
+{"@context":"https://schema.org","@type":"Organization","name":"مهارت و نیاز","alternateName":["MAHARAT O NIAZ","استاد چی"],"url":"https://maharatoniaz.ir/","email":"maharatoniaz@gmail.com","description":"بستری برای معرفی استادکاران و ارتباط کاربران با متخصصان خدمات مختلف در ایران.","inLanguage":"fa-IR"}
 </script>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"WebSite","name":"مهارت و نیاز","alternateName":"MAHARAT O NIAZ","url":"https://ostadchiapp.ir/","inLanguage":"fa-IR"}
+{"@context":"https://schema.org","@type":"WebSite","name":"مهارت و نیاز","alternateName":"MAHARAT O NIAZ","url":"https://maharatoniaz.ir/","inLanguage":"fa-IR"}
 </script>
 <style>
 :root{--navy:#102a43;--blue:#176b87;--teal:#20a38a;--ink:#243b53;--muted:#627d98;--paper:#f5f8fb;--line:#e3ebf2}
@@ -82,13 +82,13 @@ footer{background:#0d2336;color:#d4e1ea;padding:42px 0 22px}
 <header><div class="wrap"><nav>
 <a class="brand" href="/"><span class="logo">ا</span><span>مهارت و نیاز</span></a>
 <div class="links"><a href="#about">درباره مهارت و نیاز</a><a href="#categories">حوزه‌های فعالیت</a><a href="#how">نحوه استفاده</a><a href="/terms">قوانین</a></div>
-<a class="nav-cta" href="mailto:ostadchiapp@gmail.com">ارتباط با ما</a>
+<a class="nav-cta" href="mailto:maharatoniaz@gmail.com">ارتباط با ما</a>
 </nav></div></header>
 <main>
 <section class="hero" id="about"><div class="wrap hero-grid">
 <div><span class="eyebrow">مهارت، تخصص، ارتباط</span><h1>برای هر کار،<br>یک استادکار ماهر پیدا کن.</h1>
 <p>مهارت و نیاز بستری برای معرفی مهارت‌ها و خدمات متخصصان و ایجاد ارتباط میان کاربران و استادکاران است؛ ساده‌تر جست‌وجو کنید، بهتر انتخاب کنید و مستقیم درباره انجام کار گفت‌وگو کنید.</p>
-<div class="hero-actions"><a class="btn btn-light" href="#categories">آشنایی با حوزه‌های فعالیت</a><a class="btn btn-outline" href="mailto:ostadchiapp@gmail.com">تماس با مهارت و نیاز</a></div></div>
+<div class="hero-actions"><a class="btn btn-light" href="#categories">آشنایی با حوزه‌های فعالیت</a><a class="btn btn-outline" href="mailto:maharatoniaz@gmail.com">تماس با مهارت و نیاز</a></div></div>
 <div class="visual" aria-hidden="true"><div class="orbit"><div class="orbit-core">⚒</div></div><div class="float f1">🛠 مهارت و تخصص</div><div class="float f2">📍 جست‌وجوی استادکار</div><div class="float f3">🤝 ارتباط آسان</div></div>
 </div></section>
 <section class="download-section" id="download"><div class="wrap"><div class="download-card">
@@ -108,12 +108,12 @@ footer{background:#0d2336;color:#d4e1ea;padding:42px 0 22px}
 </div></div></section>
 <section id="how"><div class="wrap"><div class="section-head"><span class="kicker">شروع ساده</span><h2>مسیر ارتباط در مهارت و نیاز</h2><p>هدف مهارت و نیاز کوتاه‌تر کردن مسیر پیدا کردن متخصص و ارتباط با اوست.</p></div>
 <div class="steps"><div class="step"><div class="num">۱</div><h3>جست‌وجو و بررسی</h3><p>استادکاران و حوزه‌های مهارتی موردنیاز را بررسی کنید.</p></div><div class="step"><div class="num">۲</div><h3>انتخاب متخصص</h3><p>اطلاعات حرفه‌ای و نمونه‌کارهای ارائه‌شده را با دقت ببینید.</p></div><div class="step"><div class="num">۳</div><h3>ارتباط و توافق</h3><p>برای جزئیات، هزینه و زمان انجام کار مستقیماً با طرف مقابل به توافق برسید.</p></div></div></div></section>
-<section style="padding-top:0"><div class="wrap"><div class="callout"><div><h2>مهارتت را معرفی کن؛ فرصت‌های تازه بساز.</h2><p>مهارت و نیاز برای دیده‌شدن تخصص‌ها و آسان‌تر شدن ارتباط کاربران و استادکاران شکل گرفته است.</p></div><a href="mailto:ostadchiapp@gmail.com">ارتباط با پشتیبانی</a></div></div></section>
+<section style="padding-top:0"><div class="wrap"><div class="callout"><div><h2>مهارتت را معرفی کن؛ فرصت‌های تازه بساز.</h2><p>مهارت و نیاز برای دیده‌شدن تخصص‌ها و آسان‌تر شدن ارتباط کاربران و استادکاران شکل گرفته است.</p></div><a href="mailto:maharatoniaz@gmail.com">ارتباط با پشتیبانی</a></div></div></section>
 </main>
 <footer><div class="wrap"><div class="foot-grid">
 <div><div class="foot-brand">مهارت و نیاز</div><p>بستری برای ارتباط کاربران با استادکاران و متخصصان خدمات مختلف. انتخاب آگاهانه و توافق روشن، پایه یک همکاری خوب است.</p></div>
 <div><h3>دسترسی سریع</h3><div class="foot-links"><a href="#about">درباره مهارت و نیاز</a><a href="#categories">حوزه‌های فعالیت</a><a href="/terms">شرایط و قوانین استفاده</a><a href="/privacy">سیاست حفظ حریم خصوصی</a></div></div>
-<div><h3>ارتباط با ما</h3><div class="foot-links"><a href="mailto:ostadchiapp@gmail.com">ostadchiapp@gmail.com</a><span>پشتیبانی و پیگیری درخواست‌ها</span></div></div>
+<div><h3>ارتباط با ما</h3><div class="foot-links"><a href="mailto:maharatoniaz@gmail.com">maharatoniaz@gmail.com</a><span>پشتیبانی و پیگیری درخواست‌ها</span></div></div>
 </div><div class="copyright">© کلیه حقوق این وب‌سایت متعلق به مهارت و نیاز است.</div></div></footer>
 <script>
 (async function(){
@@ -155,14 +155,14 @@ async function handle(request, event) {
     }
   }
   if (key === "/robots.txt") {
-    return new Response("User-agent: *\\nAllow: /\\nSitemap: https://ostadchiapp.ir/sitemap.xml\\n", {headers:{"content-type":"text/plain; charset=utf-8","cache-control":"public, max-age=3600"}});
+    return new Response("User-agent: *\\nAllow: /\\nSitemap: https://maharatoniaz.ir/sitemap.xml\\n", {headers:{"content-type":"text/plain; charset=utf-8","cache-control":"public, max-age=3600"}});
   }
   if (key === "/sitemap.xml") {
     const xml = '<?xml version="1.0" encoding="UTF-8"?>' +
       '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' +
-      '<url><loc>https://ostadchiapp.ir/</loc></url>' +
-      '<url><loc>https://ostadchiapp.ir/terms</loc></url>' +
-      '<url><loc>https://ostadchiapp.ir/privacy</loc></url>' +
+      '<url><loc>https://maharatoniaz.ir/</loc></url>' +
+      '<url><loc>https://maharatoniaz.ir/terms</loc></url>' +
+      '<url><loc>https://maharatoniaz.ir/privacy</loc></url>' +
       '</urlset>';
     return new Response(xml, {headers:{"content-type":"application/xml; charset=utf-8","cache-control":"public, max-age=3600"}});
   }
