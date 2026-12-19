@@ -155,7 +155,7 @@ async function handle(request, event) {
     }
   }
   if (key === "/robots.txt") {
-    return new Response("User-agent: *\\nAllow: /\\nSitemap: https://maharatoniaz.ir/sitemap.xml\\n", {headers:{"content-type":"text/plain; charset=utf-8","cache-control":"public, max-age=3600"}});
+    return new Response("User-agent: *\nAllow: /\nSitemap: https://maharatoniaz.ir/sitemap.xml\n", {headers:{"content-type":"text/plain; charset=utf-8","cache-control":"public, max-age=3600"}});
   }
   if (key === "/sitemap.xml") {
     const xml = '<?xml version="1.0" encoding="UTF-8"?>' +
