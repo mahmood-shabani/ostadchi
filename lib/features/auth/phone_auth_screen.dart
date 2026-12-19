@@ -21,8 +21,8 @@ class _PhoneAuthScreenState extends State<PhoneAuthScreen> {
 
   static const String _termsVersion = '1.0.0';
   static const String _privacyVersion = '1.0.0';
-  static const String _termsUrl = 'https://ostadchiapp.ir/terms';
-  static const String _privacyUrl = 'https://ostadchiapp.ir/privacy';
+  static const String _termsUrl = 'https://maharatoniaz.ir/terms';
+  static const String _privacyUrl = 'https://maharatoniaz.ir/privacy';
 
   Future<void> _openLegalDocument(String url) async {
     final opened = await launchUrl(Uri.parse(url), mode: LaunchMode.externalApplication);
